@@ -1,0 +1,295 @@
+
+/* ==========================================
+   DELL RON — HEADER
+   Cabeçalho institucional
+========================================== */
+
+/* 1. CABEÇALHO PRINCIPAL */
+
+#header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    width: 100%;
+    height: var(--header-height);
+
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid var(--border);
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+#header.scrolled {
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+/* 2. CONTENTOR */
+
+.header-container {
+    height: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+/* 3. LOGÓTIPO */
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.logo-name {
+    color: var(--red);
+
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: -1.5px;
+
+    line-height: 1;
+}
+
+/* Imagem do logótipo, caso seja utilizada */
+
+.logo img {
+    max-height: 52px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* 4. NAVEGAÇÃO */
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 29px;
+}
+
+.nav-link {
+    position: relative;
+
+    color: var(--text-primary);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    padding: 10px 0;
+
+    transition: color 0.3s ease;
+}
+
+.nav-link::after {
+    content: "";
+
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--red);
+
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--red);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* 5. ACÇÕES DO CABEÇALHO */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* 6. BOTÕES DO TEMA E MENU */
+
+.theme-toggle,
+.menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid var(--border);
+    border-radius: 50%;
+
+    background: var(--surface);
+    color: var(--text-primary);
+
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover,
+.menu-toggle:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--white);
+}
+
+.theme-toggle svg,
+.menu-toggle svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* 7. BOTÃO DO MENU MOBILE */
+
+.menu-toggle {
+    display: none;
+}
+
+/* 8. TEMA ESCURO */
+
+body[data-theme="dark"] #header {
+    background: rgba(24, 24, 24, 0.97);
+    border-bottom-color: var(--border);
+}
+
+body[data-theme="dark"] .nav-link:hover,
+body[data-theme="dark"] .nav-link.active {
+    color: #ed555b;
+}
+
+body[data-theme="dark"] .theme-toggle,
+body[data-theme="dark"] .menu-toggle {
+    background: var(--surface-alt);
+    color: var(--text-primary);
+    border-color: var(--border);
+}
+
+/* 9. TABLETS */
+
+@media (max-width: 1050px) {
+
+    .main-navigation {
+        gap: 18px;
+    }
+
+    .nav-link {
+        font-size: 12px;
+    }
+
+}
+
+/* 10. MENU MOBILE */
+
+@media (max-width: 850px) {
+
+    :root {
+        --header-height: 72px;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .main-navigation {
+        position: absolute;
+        top: 100%;
+        left: 0;
+
+        width: 100%;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+
+        padding: 15px 24px 25px;
+
+        background: var(--background);
+
+        border-bottom: 1px solid var(--border);
+
+        box-shadow: var(--shadow-md);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+
+        transform: translateY(-10px);
+
+        transition:
+            opacity 0.3s ease,
+            visibility 0.3s ease,
+            transform 0.3s ease;
+    }
+
+    /* IMPORTANTE:
+       O main.js utiliza a classe active. */
+
+    .main-navigation.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .nav-link {
+        display: block;
+        width: 100%;
+
+        padding: 14px 0;
+
+        font-size: 14px;
+
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+}
+
+/* 11. TELEMÓVEIS PEQUENOS */
+
+@media (max-width: 480px) {
+
+    .logo-name {
+        font-size: 24px;
+    }
+
+    .logo img {
+        max-height: 44px;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .theme-toggle,
+    .menu-toggle {
+        width: 39px;
+        height: 39px;
+    }
+
+    .main-navigation {
+        padding-inline: 16px;
+    }
+
+}

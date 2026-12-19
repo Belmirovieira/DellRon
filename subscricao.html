@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Subscrição | Dell Ron</title>
+
+    <meta
+        name="description"
+        content="Subscreva as novidades da Dell Ron e acompanhe os nossos projectos, notícias e actualizações."
+    >
+
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#c82026">
+
+    <meta property="og:title" content="Subscrição | Dell Ron">
+    <meta
+        property="og:description"
+        content="Receba as novidades e actualizações da Dell Ron."
+    >
+    <meta property="og:type" content="website">
+
+    <link rel="icon" href="../assets/images/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/header.css">
+    <link rel="stylesheet" href="../css/home.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header class="site-header">
+
+        <div class="container header-container">
+
+            <a href="../index.html" class="logo">
+                <img
+                    src="../assets/images/logo.png"
+                    alt="Dell Ron"
+                    data-company-logo
+                >
+            </a>
+
+            <nav class="main-navigation" id="mainNavigation">
+
+                <a href="../index.html">Início</a>
+
+                <a href="../index.html#empresa">Sobre nós</a>
+
+                <a href="../index.html#servicos">Serviços</a>
+
+                <a href="projetos.html">Projectos</a>
+
+                <a href="noticias.html">Notícias</a>
+
+                <a href="../index.html#contactos">Contactos</a>
+
+            </nav>
+
+            <div class="header-actions">
+
+                <button
+                    class="theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Activar modo escuro"
+                >
+                    <i data-lucide="moon"></i>
+                </button>
+
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Abrir menu"
+                    aria-expanded="false"
+                >
+                    <i data-lucide="menu"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+
+        <section class="section subscription-section">
+
+            <div class="container">
+
+                <div class="subscription-container reveal">
+
+                    <div class="subscription-icon">
+                        <i data-lucide="mail-open"></i>
+                    </div>
+
+                    <span class="section-label">
+                        Fique actualizado
+                    </span>
+
+                    <h1>
+                        Receba as novidades da Dell Ron
+                    </h1>
+
+                    <p>
+                        Subscreva a nossa lista e acompanhe as novidades,
+                        projectos, actividades e actualizações da empresa.
+                    </p>
+
+                    <form id="subscriptionForm" novalidate>
+
+                        <div class="form-group">
+
+                            <label for="subscriberName">
+                                Nome
+                            </label>
+
+                            <input
+                                type="text"
+                                id="subscriberName"
+                                name="name"
+                                placeholder="O seu nome"
+                                autocomplete="name"
+                                maxlength="120"
+                                required
+                            >
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="subscriberEmail">
+                                Endereço de email
+                            </label>
+
+                            <input
+                                type="email"
+                                id="subscriberEmail"
+                                name="email"
+                                placeholder="exemplo@email.com"
+                                autocomplete="email"
+                                maxlength="254"
+                                required
+                            >
+
+                        </div>
+
+                        <label class="subscription-consent">
+
+                            <input
+                                type="checkbox"
+                                id="subscriptionConsent"
+                                required
+                            >
+
+                            <span>
+                                Aceito receber comunicações e novidades
+                                da Dell Ron por email.
+                            </span>
+
+                        </label>
+
+                        <button
+                            type="submit"
+                            class="btn btn-primary subscription-submit"
+                            id="subscriptionButton"
+                        >
+                            Subscrever
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+
+                        <p
+                            id="subscriptionMessage"
+                            class="form-message"
+                            role="status"
+                            aria-live="polite"
+                        ></p>
+
+                    </form>
+
+                    <p class="subscription-privacy">
+                        Os seus dados serão utilizados para gerir
+                        a subscrição e enviar as comunicações autorizadas.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- RODAPÉ -->
+    <footer class="site-footer">
+
+        <div class="container footer-container">
+
+            <div class="footer-brand">
+
+                <a href="../index.html" class="logo">
+                    <img
+                        src="../assets/images/logo.png"
+                        alt="Dell Ron"
+                        data-company-logo
+                    >
+                </a>
+
+                <p>
+                    A confiança de quem constrói Angola.
+                </p>
+
+            </div>
+
+            <div class="footer-bottom">
+
+                <p>
+                    © <span id="currentYear"></span>
+                    Dell Ron. Todos os direitos reservados.
+                </p>
+
+                <a href="../index.html">
+                    Voltar à página inicial
+                </a>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <script type="module" src="../js/main.js"></script>
+    <script type="module" src="../js/subscricao.js"></script>
+
+</body>
+
+</html>
