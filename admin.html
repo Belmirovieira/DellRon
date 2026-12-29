@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DellRon Admin | Painel de Gestão</title>
+    <meta name="robots" content="noindex, nofollow">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./admin.css">
+</head>
+<body>
+
+    <!-- ECRÃ DE LOGIN / SIGN UP -->
+    <section class="admin-login-screen" id="adminLoginScreen">
+        <div class="admin-login-card">
+            <div class="admin-login-brand">
+                <span class="footer-logo-badge">DR</span>
+                <div>
+                    <h1>DellRon Admin</h1>
+                    <p>Entrar ou criar conta · Gestão em localStorage</p>
+                </div>
+            </div>
+
+            <div class="admin-auth-tabs" role="tablist" aria-label="Autenticação">
+                <button type="button" class="admin-auth-tab active" data-auth-mode="login" role="tab" aria-selected="true">Entrar</button>
+                <button type="button" class="admin-auth-tab" data-auth-mode="signup" role="tab" aria-selected="false">Criar conta</button>
+            </div>
+
+            <form id="adminLoginForm" novalidate>
+                <div class="form-group" id="adminSignupNameGroup" hidden>
+                    <label for="adminSignupName">Nome completo</label>
+                    <input
+                        type="text"
+                        id="adminSignupName"
+                        name="name"
+                        placeholder="O seu nome"
+                        autocomplete="name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="adminLoginEmail">Email</label>
+                    <input
+                        type="email"
+                        id="adminLoginEmail"
+                        name="email"
+                        value="admin@dellron.ao"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="adminLoginPassword">Palavra-passe</label>
+                    <input
+                        type="password"
+                        id="adminLoginPassword"
+                        name="password"
+                        placeholder="••••••••••••"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <button type="submit" id="adminLoginSubmit" class="btn btn-primary admin-full-btn">
+                    Entrar no painel
+                    <i data-lucide="log-in"></i>
+                </button>
+
+                <p class="admin-login-hint" id="adminAuthHint">
+                    Admin já registada: <strong>admin@dellron.ao</strong> / <strong>DellRon@2026</strong>
+                </p>
+                <p id="adminLoginMessage" class="form-message" role="status" aria-live="polite"></p>
+            </form>
+
+            <div class="admin-login-footer">
+                <a href="./index.html" class="btn btn-outline">
+                    <i data-lucide="arrow-left"></i>
+                    Voltar ao site
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHELL DO PAINEL ADMIN -->
+    <div class="admin-shell" id="adminShell" hidden>
+        <aside class="admin-sidebar" id="adminSidebar">
+            <div class="admin-sidebar-header">
+                <a href="./index.html" class="footer-logo">
+                    <span class="footer-logo-badge">DR</span>
+                    <span class="footer-logo-text">DELL RON</span>
+                </a>
+                <span class="admin-badge" id="adminRoleBadge">ADMIN</span>
+            </div>
+
+            <nav class="admin-nav" aria-label="Secções do painel">
+                <button type="button" class="admin-nav-btn active" data-admin-tab="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Resumo</span>
+                </button>
+                <button type="button" class="admin-nav-btn" data-admin-tab="services">
+                    <i data-lucide="wrench"></i>
+                    <span>Serviços</span>
+                </button>
+                <button type="button" class="admin-nav-btn" data-admin-tab="projects">
+                    <i data-lucide="building-2"></i>
+                    <span>Projectos</span>
+                </button>
+                <button type="button" class="admin-nav-btn" data-admin-tab="news">
+                    <i data-lucide="newspaper"></i>
+                    <span>Notícias</span>
+                </button>
+                <button type="button" class="admin-nav-btn" data-admin-tab="faqs">
+                    <i data-lucide="help-circle"></i>
+                    <span>FAQ</span>
+                </button>
+                <button type="button" class="admin-nav-btn" data-admin-tab="messages">
+                    <i data-lucide="mail"></i>
+                    <span>Mensagens</span>
+                </button>
+                <button type="button" class="admin-nav-btn" data-admin-tab="subscribers">
+                    <i data-lucide="users"></i>
+                    <span>Subscritores</span>
+                </button>
+                <button type="button" class="admin-nav-btn" data-admin-tab="settings">
+                    <i data-lucide="settings"></i>
+                    <span>Empresa &amp; Conta</span>
+                </button>
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <a href="./index.html" class="admin-side-link">
+                    <i data-lucide="external-link"></i>
+                    <span>Ver site público</span>
+                </a>
+                <button type="button" class="admin-side-link danger" id="adminLogoutBtn">
+                    <i data-lucide="log-out"></i>
+                    <span>Terminar sessão</span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="admin-main-wrap">
+            <header class="admin-topbar">
+                <div class="admin-topbar-left">
+                    <button type="button" class="admin-icon-btn admin-mobile-only" id="adminMenuToggle" aria-label="Abrir menu lateral">
+                        <i data-lucide="menu"></i>
+                    </button>
+                    <div>
+                        <h2 id="adminSectionTitle">Resumo</h2>
+                        <span id="adminSessionEmail" class="admin-session-email"></span>
+                    </div>
+                </div>
+
+                <div class="admin-topbar-actions">
+                    <button type="button" class="admin-icon-btn" id="adminThemeToggle" aria-label="Alternar tema">
+                        <i data-lucide="moon"></i>
+                    </button>
+                    <button type="button" class="btn btn-outline admin-sm-btn" id="adminExportBtn">
+                        <i data-lucide="download"></i>
+                        Exportar JSON
+                    </button>
+                    <label class="btn btn-outline admin-sm-btn admin-import-label">
+                        <i data-lucide="upload"></i>
+                        Importar JSON
+                        <input type="file" id="adminImportInput" accept="application/json" hidden>
+                    </label>
+                </div>
+            </header>
+
+            <main class="admin-content">
+                <section class="admin-panel active" data-admin-panel="dashboard">
+                    <div class="admin-stats-grid" id="adminStatsGrid"></div>
+
+                    <div class="admin-card">
+                        <div class="admin-card-head">
+                            <h3>Ações rápidas</h3>
+                        </div>
+                        <div class="admin-quick-actions">
+                            <button type="button" class="btn btn-primary" data-quick-open="service">Novo serviço</button>
+                            <button type="button" class="btn btn-primary" data-quick-open="project">Novo projecto</button>
+                            <button type="button" class="btn btn-outline" data-quick-open="news">Nova notícia</button>
+                            <button type="button" class="btn btn-outline" data-quick-open="faq">Nova FAQ</button>
+                            <button type="button" class="btn btn-outline" id="adminResetDemoBtn">Repor dados iniciais</button>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="admin-panel" data-admin-panel="services" hidden>
+                    <div class="admin-panel-toolbar">
+                        <h3>Gestão de Serviços</h3>
+                        <button type="button" class="btn btn-primary" id="addServiceBtn">
+                            <i data-lucide="plus"></i> Adicionar serviço
+                        </button>
+                    </div>
+                    <div class="admin-table-wrap" id="servicesTableWrap"></div>
+                </section>
+
+                <section class="admin-panel" data-admin-panel="projects" hidden>
+                    <div class="admin-panel-toolbar">
+                        <h3>Gestão de Projectos</h3>
+                        <button type="button" class="btn btn-primary" id="addProjectBtn">
+                            <i data-lucide="plus"></i> Adicionar projecto
+                        </button>
+                    </div>
+                    <div class="admin-table-wrap" id="projectsTableWrap"></div>
+                </section>
+
+                <section class="admin-panel" data-admin-panel="news" hidden>
+                    <div class="admin-panel-toolbar">
+                        <h3>Gestão de Notícias</h3>
+                        <button type="button" class="btn btn-primary" id="addNewsBtn">
+                            <i data-lucide="plus"></i> Adicionar notícia
+                        </button>
+                    </div>
+                    <div class="admin-table-wrap" id="newsTableWrap"></div>
+                </section>
+
+                <section class="admin-panel" data-admin-panel="faqs" hidden>
+                    <div class="admin-panel-toolbar">
+                        <h3>Perguntas Frequentes (FAQ)</h3>
+                        <button type="button" class="btn btn-primary" id="addFaqBtn">
+                            <i data-lucide="plus"></i> Adicionar FAQ
+                        </button>
+                    </div>
+                    <div class="admin-table-wrap" id="faqsTableWrap"></div>
+                </section>
+
+                <section class="admin-panel" data-admin-panel="messages" hidden>
+                    <div class="admin-panel-toolbar">
+                        <h3>Mensagens de Contacto</h3>
+                        <button type="button" class="btn btn-outline" id="clearMessagesBtn">Limpar todas</button>
+                    </div>
+                    <div class="admin-table-wrap" id="messagesTableWrap"></div>
+                </section>
+
+                <section class="admin-panel" data-admin-panel="subscribers" hidden>
+                    <div class="admin-panel-toolbar">
+                        <h3>Subscritores da Newsletter</h3>
+                        <button type="button" class="btn btn-outline" id="clearSubscribersBtn">Limpar lista</button>
+                    </div>
+                    <div class="admin-table-wrap" id="subscribersTableWrap"></div>
+                </section>
+
+                <section class="admin-panel" data-admin-panel="settings" hidden>
+                    <form class="admin-card admin-form-grid" id="settingsForm">
+                        <h3 class="admin-col-span">Dados da Empresa</h3>
+                        <div class="form-group">
+                            <label for="cfgCompanyName">Nome da empresa</label>
+                            <input type="text" id="cfgCompanyName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cfgEmail">Email</label>
+                            <input type="email" id="cfgEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cfgPhone">Telefone</label>
+                            <input type="text" id="cfgPhone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cfgAddress">Morada</label>
+                            <input type="text" id="cfgAddress" required>
+                        </div>
+                        <div class="form-group admin-col-span">
+                            <label for="cfgDescription">Descrição</label>
+                            <textarea id="cfgDescription" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="cfgPrimaryColor">Cor primária</label>
+                            <input type="color" id="cfgPrimaryColor" value="#c82026">
+                        </div>
+                        <div class="form-group">
+                            <label for="cfgSecondaryColor">Cor secundária</label>
+                            <input type="color" id="cfgSecondaryColor" value="#171717">
+                        </div>
+
+                        <h3 class="admin-col-span">Credenciais da Conta Atual</h3>
+                        <div class="form-group">
+                            <label for="cfgAdminEmail">Email de login</label>
+                            <input type="email" id="cfgAdminEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cfgAdminPassword">Nova palavra-passe (deixe vazio para manter)</label>
+                            <input type="password" id="cfgAdminPassword" placeholder="Nova palavra-passe">
+                        </div>
+
+                        <div class="admin-col-span">
+                            <button type="submit" class="btn btn-primary">Guardar definições</button>
+                            <p id="settingsFeedback" class="form-message" role="status"></p>
+                        </div>
+                    </form>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- MODAL CRUD -->
+    <div class="admin-modal-backdrop" id="adminModalBackdrop" hidden>
+        <div class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+            <div class="admin-modal-head">
+                <h3 id="adminModalTitle">Editar</h3>
+                <button type="button" class="admin-icon-btn" id="adminModalClose" aria-label="Fechar">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <form id="adminModalForm" class="admin-form-grid"></form>
+        </div>
+    </div>
+
+    <script src="./admin.js?v=3" defer></script>
+</body>
+</html>

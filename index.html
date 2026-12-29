@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DellRon | Construção e Engenharia em Angola</title>
+
+    <meta name="description" content="Conheça a Dell Ron, uma empresa angolana dedicada à construção civil e à execução de soluções profissionais. A confiança de quem constrói Angola.">
+
+    <meta name="author" content="Dell Ron">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- Redes sociais -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Dell Ron | A confiança de quem constrói Angola">
+    <meta property="og:description" content="Conheça a Dell Ron e os seus projectos.">
+    <meta property="og:locale" content="pt_PT">
+    <meta property="og:site_name" content="Dell Ron">
+
+    <!-- Dados estruturados da empresa -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ConstructionCompany",
+        "name": "Dell Ron",
+        "description": "Empresa angolana dedicada à construção civil.",
+        "slogan": "A confiança de quem constrói Angola",
+        "areaServed": {
+            "@type": "Country",
+            "name": "Angola"
+        }
+    }
+    </script>
+
+    <!-- Ícones Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./admin.css">
+</head>
+
+<body>
+
+    <!-- CABEÇALHO -->
+    <header id="header">
+        <div class="container header-container">
+
+            <a href="#inicio" data-tab="inicio" class="logo" aria-label="DellRon - Página inicial">
+                <span class="logo-name">DellRon</span>
+            </a>
+
+            <nav class="main-navigation" id="mainNavigation" aria-label="Navegação principal" role="tablist">
+                <a href="#inicio" data-tab="inicio" class="nav-link active" role="tab" aria-selected="true">Início</a>
+                <a href="#empresa" data-tab="empresa" class="nav-link" role="tab" aria-selected="false">Empresa</a>
+                <a href="#servicos" data-tab="servicos" class="nav-link" role="tab" aria-selected="false">Serviços</a>
+                <a href="#projectos" data-tab="projectos" class="nav-link" role="tab" aria-selected="false">Projectos</a>
+                <a href="#noticias" data-tab="noticias" class="nav-link" role="tab" aria-selected="false">Notícias</a>
+                <a href="#perguntas" data-tab="perguntas" class="nav-link" role="tab" aria-selected="false">FAQ</a>
+                <a href="#contactos" data-tab="contactos" class="nav-link" role="tab" aria-selected="false">Contactos</a>
+                <a href="#subscricao" data-tab="subscricao" class="nav-link" role="tab" aria-selected="false">Subscrição</a>
+            </nav>
+
+            <div class="header-actions">
+                <button class="nav-admin-link" id="siteAuthTrigger" type="button">Login / Sign up</button>
+
+                <button
+                    class="theme-toggle"
+                    id="themeToggle"
+                    type="button"
+                    aria-label="Alterar tema"
+                >
+                    <i data-lucide="moon"></i>
+                </button>
+
+                <button
+                    class="menu-toggle"
+                    id="menuToggle"
+                    type="button"
+                    aria-label="Abrir menu"
+                    aria-expanded="false"
+                    aria-controls="mainNavigation"
+                >
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ABA: INÍCIO -->
+        <section class="hero tab-panel active" id="inicio" data-tab-panel="inicio" role="tabpanel">
+            <div class="tab-banner" aria-hidden="true">
+                <div class="tab-banner-track">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80" alt="">
+                    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80" alt="">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=1600&q=80" alt="">
+                </div>
+                <div class="tab-banner-overlay">
+                    <span>DELL RON · ANGOLA</span>
+                </div>
+            </div>
+
+            <div class="container hero-container">
+
+                <div class="hero-content">
+                    <span class="section-label">DELL RON · ANGOLA</span>
+
+                    <h1 id="heroTitle">
+                        A confiança de quem constrói Angola.
+                    </h1>
+
+                    <p id="heroDescription">
+                        Conheça a Dell Ron, os nossos serviços e os projectos
+                        que representam o nosso compromisso.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#projectos" data-tab="projectos" class="btn btn-primary">
+                            Explorar projectos
+                            <i data-lucide="arrow-right"></i>
+                        </a>
+
+                        <a href="#contactos" data-tab="contactos" class="btn btn-outline">
+                            Falar connosco
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-image" id="heroImage"></div>
+
+            </div>
+        </section>
+
+        <!-- ABA: EMPRESA -->
+        <section class="about-section section-padding tab-panel" id="empresa" data-tab-panel="empresa" role="tabpanel" hidden>
+            <div class="tab-banner" aria-hidden="true">
+                <div class="tab-banner-track">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80" alt="">
+                    <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1600&q=80" alt="">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=80" alt="">
+                </div>
+                <div class="tab-banner-overlay">
+                    <span>QUEM SOMOS · EMPRESA</span>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-label">QUEM SOMOS</span>
+                    <h2>Conheça a Dell Ron</h2>
+                </div>
+                <div id="companyContent"></div>
+            </div>
+        </section>
+
+        <!-- ABA: SERVIÇOS -->
+        <section class="services-section section-padding tab-panel" id="servicos" data-tab-panel="servicos" role="tabpanel" hidden>
+            <div class="tab-banner" aria-hidden="true">
+                <div class="tab-banner-track">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1600&q=80" alt="">
+                    <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1600&q=80" alt="">
+                    <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1600&q=80" alt="">
+                </div>
+                <div class="tab-banner-overlay">
+                    <span>O QUE FAZEMOS · SERVIÇOS</span>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-label">O QUE FAZEMOS</span>
+                    <h2>Os nossos serviços</h2>
+                    <p>Conheça as soluções disponibilizadas pela Dell Ron.</p>
+                </div>
+                <div class="services-grid" id="servicesContainer"></div>
+            </div>
+        </section>
+
+        <!-- ABA: PROJECTOS -->
+        <section class="projects-section section-padding tab-panel" id="projectos" data-tab-panel="projectos" role="tabpanel" hidden>
+            <div class="tab-banner" aria-hidden="true">
+                <div class="tab-banner-track">
+                    <img src="https://images.unsplash.com/photo-1590644365607-1c5a519a7a37?auto=format&fit=crop&w=1600&q=80" alt="">
+                    <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=1600&q=80" alt="">
+                    <img src="https://images.unsplash.com/photo-1590644365607-1c5a519a7a37?auto=format&fit=crop&w=1600&q=80" alt="">
+                </div>
+                <div class="tab-banner-overlay">
+                    <span>O NOSSO TRABALHO · PROJECTOS</span>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-label">O NOSSO TRABALHO</span>
+                    <h2>Projectos em destaque</h2>
+                </div>
+                <div class="projects-grid" id="featuredProjects"></div>
+                <div class="section-footer">
+                    <a href="#projectos" data-tab="projectos" class="btn btn-primary">
+                        Ver todos os projectos
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: NOTÍCIAS -->
+        <section class="news-section section-padding tab-panel" id="noticias" data-tab-panel="noticias" role="tabpanel" hidden>
+            <div class="tab-banner" aria-hidden="true">
+                <div class="tab-banner-track">
+                    <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1600&q=80" alt="">
+                    <img src="https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=1600&q=80" alt="">
+                    <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?auto=format&fit=crop&w=1600&q=80" alt="">
+                </div>
+                <div class="tab-banner-overlay">
+                    <span>ACTUALIZAÇÕES · NOTÍCIAS</span>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-label">ACTUALIZAÇÕES</span>
+                    <h2>Últimas notícias</h2>
+                </div>
+                <div class="news-grid" id="latestNews"></div>
+                <div class="section-footer">
+                    <a href="#noticias" data-tab="noticias" class="btn btn-outline">
+                        Todas as notícias
+                        <i data-lucide="arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: FAQ -->
+        <section class="faq-section section-padding tab-panel" id="perguntas" data-tab-panel="perguntas" role="tabpanel" hidden>
+            <div class="tab-banner" aria-hidden="true">
+                <div class="tab-banner-track">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=80" alt="">
+                    <img src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1600&q=80" alt="">
+                    <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=80" alt="">
+                </div>
+                <div class="tab-banner-overlay">
+                    <span>ESCLARECIMENTOS · FAQ</span>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-label">ESCLARECIMENTOS</span>
+                    <h2>Perguntas frequentes</h2>
+                </div>
+                <div class="faq-container" id="faqContainer"></div>
+            </div>
+        </section>
+
+        <!-- ABA: CONTACTOS -->
+        <section class="contact-section section-padding tab-panel" id="contactos" data-tab-panel="contactos" role="tabpanel" hidden>
+            <div class="tab-banner" aria-hidden="true">
+                <div class="tab-banner-track">
+                    <img src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?auto=format&fit=crop&w=1600&q=80" alt="">
+                    <img src="https://images.unsplash.com/photo-1516387938699-a93567ec168e?auto=format&fit=crop&w=1600&q=80" alt="">
+                    <img src="https://images.unsplash.com/photo-1423666639041-f56000c27a9a?auto=format&fit=crop&w=1600&q=80" alt="">
+                </div>
+                <div class="tab-banner-overlay">
+                    <span>FALE CONNOSCO · CONTACTOS</span>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-label">FALE CONNOSCO</span>
+                    <h2>Vamos conversar sobre o seu projecto?</h2>
+                </div>
+
+                <div id="contactInformation"></div>
+
+                <div class="contact-form-container">
+                    <div class="contact-form-heading">
+                        <span>FALE CONNOSCO</span>
+                        <h2>Envie-nos uma mensagem</h2>
+                        <p>Preencha o formulário e a nossa equipa entrará em contacto consigo.</p>
+                    </div>
+
+                    <form id="contactForm" novalidate>
+                        <div class="contact-form-grid">
+                            <div class="form-group">
+                                <label for="contactFullName">Nome completo</label>
+                                <input type="text" id="contactFullName" name="full_name" placeholder="O seu nome completo" maxlength="120" autocomplete="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactEmail">Email</label>
+                                <input type="email" id="contactEmail" name="email" placeholder="exemplo@email.com" maxlength="254" autocomplete="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactPhone">Telefone</label>
+                                <input type="tel" id="contactPhone" name="phone" placeholder="+244 900 000 000" maxlength="30" autocomplete="tel">
+                            </div>
+                            <div class="form-group">
+                                <label for="contactSubject">Assunto</label>
+                                <input type="text" id="contactSubject" name="subject" placeholder="Assunto da mensagem" maxlength="150">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactMessage">Mensagem</label>
+                            <textarea id="contactMessage" name="message" rows="6" maxlength="5000" placeholder="Escreva a sua mensagem..." required></textarea>
+                        </div>
+
+                        <button type="submit" id="contactSubmitButton" class="contact-submit-button">
+                            Enviar mensagem
+                            <i data-lucide="send"></i>
+                        </button>
+
+                        <p id="contactFormMessage" class="form-message" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABA: SUBSCRIÇÃO -->
+        <section class="newsletter-section section-padding tab-panel" id="subscricao" data-tab-panel="subscricao" role="tabpanel" hidden>
+            <div class="tab-banner" aria-hidden="true">
+                <div class="tab-banner-track">
+                    <img src="https://images.unsplash.com/photo-1557200134-903290c6a988?auto=format&fit=crop&w=1600&q=80" alt="">
+                    <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1600&q=80" alt="">
+                    <img src="https://images.unsplash.com/photo-1557200134-903290c6a988?auto=format&fit=crop&w=1600&q=80" alt="">
+                </div>
+                <div class="tab-banner-overlay">
+                    <span>NOVIDADES · SUBSCRIÇÃO</span>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="newsletter-content">
+                    <h2>Receba as nossas actualizações</h2>
+                    <p>Subscreva para acompanhar as novidades da Dell Ron.</p>
+
+                    <form id="subscriptionForm" novalidate>
+                        <div class="form-group">
+                            <label for="subscriberEmail">Email</label>
+                            <input type="email" id="subscriberEmail" name="email" placeholder="exemplo@email.com" required>
+                        </div>
+
+                        <label class="form-consent">
+                            <input type="checkbox" id="subscriptionConsent" required>
+                            Aceito a utilização do meu email para receber actualizações.
+                        </label>
+
+                        <button type="submit" id="subscriptionButton" class="btn btn-primary">
+                            Subscrever
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+
+                        <p id="subscriptionMessage" class="form-message" role="status" aria-live="polite"></p>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer id="footer" class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-brand-col">
+                    <a href="#inicio" data-tab="inicio" class="footer-logo" aria-label="Dell Ron - Página inicial">
+                        <span class="footer-logo-badge">DR</span>
+                        <span class="footer-logo-text">DELL RON</span>
+                    </a>
+
+                    <p class="footer-description">
+                        A Dell Ron é uma empresa angolana dedicada à construção civil, engenharia e execução de soluções profissionais. A confiança de quem constrói Angola.
+                    </p>
+
+                    <div class="footer-socials" aria-label="Contactos rápidos">
+                        <a href="#contactos" data-tab="contactos" class="footer-social-btn" aria-label="Instagram">
+                            <i data-lucide="instagram"></i>
+                        </a>
+                        <a href="#contactos" data-tab="contactos" class="footer-social-btn" aria-label="Telefone">
+                            <i data-lucide="phone"></i>
+                        </a>
+                        <a href="#contactos" data-tab="contactos" class="footer-social-btn" aria-label="Email">
+                            <i data-lucide="mail"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading">Navegação</h3>
+                    <ul class="footer-list">
+                        <li><a href="#inicio" data-tab="inicio">Início</a></li>
+                        <li><a href="#empresa" data-tab="empresa">Empresa</a></li>
+                        <li><a href="#projectos" data-tab="projectos">Projectos</a></li>
+                        <li><a href="#noticias" data-tab="noticias">Notícias</a></li>
+                        <li><a href="#perguntas" data-tab="perguntas">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading">Serviços</h3>
+                    <ul class="footer-list">
+                        <li><a href="#servicos" data-tab="servicos">Construção Civil</a></li>
+                        <li><a href="#servicos" data-tab="servicos">Reabilitação e Acabamentos</a></li>
+                        <li><a href="#subscricao" data-tab="subscricao">Subscrição</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading">Contactos</h3>
+                    <ul class="footer-contact-list">
+                        <li><i data-lucide="map-pin"></i><span>Luanda, Angola</span></li>
+                        <li><i data-lucide="phone"></i><a href="tel:+244900000000">+244 900 000 000</a></li>
+                        <li><i data-lucide="mail"></i><a href="mailto:geral@dellron.ao">geral@dellron.ao</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© <span id="currentYear"></span> Dell Ron Angola. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÃO DE PERGUNTAS E AJUDA -->
+    <button id="faqFloatingButton" class="faq-floating-button" type="button" aria-label="Abrir ajuda">
+        <i data-lucide="message-circle"></i>
+    </button>
+
+    <!-- FAIXA INFORMATIVA NO FUNDO (COOKIES / PRIVACIDADE) -->
+    <aside class="cookie-banner" id="cookieBanner" role="region" aria-label="Aviso de cookies e privacidade" hidden>
+        <div class="cookie-banner-inner">
+            <div class="cookie-banner-copy">
+                <span class="cookie-banner-badge">PRIVACIDADE &amp; COOKIES</span>
+                <p>
+                    Utilizamos cookies e armazenamento local para melhorar a sua experiência na Dell Ron,
+                    analisar o desempenho das abas e guardar as suas preferências.
+                </p>
+            </div>
+            <div class="cookie-banner-actions">
+                <button type="button" class="cookie-btn cookie-btn-ghost" id="cookiePreferencesBtn">Preferências</button>
+                <button type="button" class="cookie-btn cookie-btn-secondary" id="cookieRejectBtn">Rejeitar todos</button>
+                <button type="button" class="cookie-btn cookie-btn-primary" id="cookieAcceptBtn">Aceitar todos</button>
+            </div>
+        </div>
+
+        <div class="cookie-preferences-panel" id="cookiePreferencesPanel" hidden>
+            <label class="cookie-pref-item">
+                <input type="checkbox" checked disabled>
+                <span><strong>Essenciais</strong> — necessários para navegação e abas.</span>
+            </label>
+            <label class="cookie-pref-item">
+                <input type="checkbox" id="cookieAnalyticsPref" checked>
+                <span><strong>Estatísticas</strong> — ajudam a melhorar o desempenho.</span>
+            </label>
+            <div class="cookie-pref-save">
+                <button type="button" class="cookie-btn cookie-btn-primary" id="cookieSavePrefsBtn">Guardar preferências</button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MODAL DE LOGIN / SIGN UP DO SITE -->
+    <div class="site-auth-backdrop" id="siteAuthBackdrop" hidden>
+        <div class="site-auth-modal" role="dialog" aria-modal="true" aria-labelledby="siteAuthTitle">
+            <div class="site-auth-head">
+                <h3 id="siteAuthTitle">Login / Sign up</h3>
+                <button type="button" class="admin-icon-btn" id="siteAuthClose" aria-label="Fechar">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+            <div class="admin-auth-tabs" role="tablist" aria-label="Autenticação do site">
+                <button type="button" class="admin-auth-tab active" data-site-auth-mode="login" role="tab" aria-selected="true">Entrar</button>
+                <button type="button" class="admin-auth-tab" data-site-auth-mode="signup" role="tab" aria-selected="false">Criar conta</button>
+            </div>
+            <form id="siteAuthForm" novalidate>
+                <div class="form-group" id="siteAuthNameGroup" hidden>
+                    <label for="siteAuthName">Nome completo</label>
+                    <input type="text" id="siteAuthName" placeholder="O seu nome">
+                </div>
+                <div class="form-group">
+                    <label for="siteAuthEmail">Email</label>
+                    <input type="email" id="siteAuthEmail" value="admin@dellron.ao" required>
+                </div>
+                <div class="form-group">
+                    <label for="siteAuthPassword">Palavra-passe</label>
+                    <input type="password" id="siteAuthPassword" required>
+                </div>
+                <button type="submit" id="siteAuthSubmit" class="btn btn-primary admin-full-btn">Entrar e abrir Admin</button>
+                <p id="siteAuthMessage" class="form-message" role="status"></p>
+            </form>
+        </div>
+    </div>
+
+    <script src="./script.js"></script>
+</body>
+</html>
